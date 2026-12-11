@@ -3,8 +3,19 @@ import minqr from '../minqr.webp';
 import breath from '../breath.webp';
 import se4son from '../se4son.webp';
 import smartmeter from '../smartmeter.webp';
+import wikiscroller from '../wikiscroller.webp';
 
 export const projects = [
+    {
+        title: 'Wikiscroll',
+        date: '2026',
+        descriptionEng: 'A web application for exploring and interacting with Wikipedia articles through a scrollable tiktok-like interface, providing an engaging way to browse curiosities and information.',
+        descriptionIt: "Un'applicazione web per esplorare e interagire con gli articoli di Wikipedia attraverso un'interfaccia scrollabile simile a TikTok, offrendo un modo coinvolgente per navigare tra curiosità e informazioni.",
+        tags: ['JavaScript', 'React', 'Tailwind CSS', 'Wikipedia API', 'Web Development'],
+        image: wikiscroller,
+        demo: 'https://wikiscroller.netlify.app/',
+        href: 'https://github.com/gcris95/wikiscroll'
+    },
     {
         title: 'GenGram — Procedural Dungeon Generator',
         date: '2025',
@@ -51,7 +62,7 @@ export const projects = [
         date: '2020',
         descriptionEng: "A simulation of a smart meter network for a condominium that combines a centralized REST service for data persistence and statistics with a P2P ring to aggregate consumption, manage dynamic connections, and coordinate consumption peaks using tokens.",
         descriptionIt: "Una simulazione di una rete di contatori intelligenti per un condominio che combina un servizio REST centralizzato per la persistenza dei dati e le statistiche con un anello P2P per aggregare il consumo, gestire le connessioni dinamiche e coordinare i picchi di consumo utilizzando token.",
-        tags: ['Java', 'P2P', 'REST API', 'Distributed Systems'],
+        tags: ['Java', 'P2P', 'REST API', 'Distributed Systems', 'Networking', 'Network Topology', ],
         image: smartmeter,
         demo: '',
         href: 'https://github.com/gcris95/Distributed-Smart-Meter-Simulator'

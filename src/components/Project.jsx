@@ -32,7 +32,7 @@ export default function Project({ title, date, description, tags, image, href, d
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
         >
-            {image && (
+            {image && (                
                 <img src={image} alt="" loading="lazy" decoding="async"
                      className="md:hidden w-full aspect-video object-cover rounded-2xl" />
             )}
@@ -40,23 +40,30 @@ export default function Project({ title, date, description, tags, image, href, d
             <span className="label relative z-10 shrink-0 text-muted-foreground">{date}</span>
 
             <div className="relative z-10 flex flex-col gap-4 flex-1 min-w-0">
-                <h3 className="text-primary group-hover:text-accent">{title}</h3>
+                <h3 className="text-primary">
+                    {title}
+                </h3>
+
                 <p className="text-muted-foreground md:max-w-prose lg:max-w-[70ch]">{description}</p>
-                {/* {demo && (
-                    <a href={demo} rel="noopener noreferrer" className="text-muted-foreground group-hover:text-accent">
-                        View Demo
-                    </a>
-                )} */}
+                <div delay={0.3} className="mb-4 flex gap-8">
+
+                    {href && (
+                        <a href={href} className="text-muted-foreground hover:text-accent transition-opacity underline underline-offset-2">
+                            View Code
+                        </a>
+                    )}
+                    {demo && (
+                        <a href={demo} className="text-muted-foreground hover:text-accent transition-opacity  underline underline-offset-2">
+                            View Demo
+                        </a>
+                    )}
+                </div>
                 <ul className="flex gap-2 flex-wrap">
                     {tags.map((tag) => (
                         <span key={tag} className="label uppercase p-1 border border-border text-muted-foreground">{tag}</span>
                     ))}
                 </ul>
-            </div>
-
-            <HugeiconsIcon icon={ArrowUpRight} className="relative z-10 hidden md:block w-6 h-6 shrink-0 text-primary group-hover:text-accent">
-                
-            </HugeiconsIcon>
+            </div>                          
 
             {image && (
                 <motion.div
@@ -67,16 +74,6 @@ export default function Project({ title, date, description, tags, image, href, d
                     <img src={image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover"/>
                     <div className="absolute inset-0 bg-white/75 dark:bg-black/75"/>                  
                 </motion.div>
-            )}
-
-            {href && (
-                <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${title}`}
-                    className="absolute inset-0 z-20 rounded-4xl"
-                />
             )}
         </FadeIn>
     )
